@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Haven - Indian Recipes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <h1>Spice Haven</h1>
+                </div>
+
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-section="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-section="recipes">Recipes</a></li>
+                        <li><a href="#" class="nav-link" data-section="categories">Categories</a></li>
+                        <li><a href="#" class="nav-link" data-section="about">About</a></li>
+                        <li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="cart-icon" id="cartToggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="cart-count" id="cartCount">0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Authentic Indian Recipes</h2>
+            <p>Discover the rich flavors of India with our curated collection of traditional recipes. Each dish comes
+                with detailed instructions and pricing for ingredients.</p>
+            <button class="btn btn-secondary" id="exploreBtn">Explore Recipes</button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2 class="section-title">Recipe Categories</h2>
+            <div class="categories-container">
+                <div class="category-card" data-category="vegetarian">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Vegetarian</h3>
+                    <p>15+ Recipes</p>
+                </div>
+                <div class="category-card" data-category="non-vegetarian">
+                    <i class="fas fa-drumstick-bite"></i>
+                    <h3>Non-Vegetarian</h3>
+                    <p>10+ Recipes</p>
+                </div>
+                <div class="category-card" data-category="desserts">
+                    <i class="fas fa-ice-cream"></i>
+                    <h3>Desserts</h3>
+                    <p>8+ Recipes</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipes Section -->
+    <section class="container recipes-section" id="recipes">
+        <h2 class="section-title">Our Recipes Collection</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Recipes</button>
+            <button class="filter-btn" data-filter="vegetarian">Vegetarian</button>
+            <button class="filter-btn" data-filter="non-vegetarian">Non-Veg</button>
+            <button class="filter-btn" data-filter="desserts">Desserts</button>
+
+        </div>
+        <div class="recipes-container" id="recipesContainer">
+            <!-- Recipe cards will be loaded from JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here -->
+        </div>
+
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">₹0</span>
+        </div>
+
+        <button class="btn btn-primary checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        <button class="btn btn-outline clear-btn" id="clearCartBtn">Clear Cart</button>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Recipe Title</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="modal-left">
+                    <img id="modalImage" src="" alt="Recipe Image" class="modal-img">
+                    <div class="modal-price" id="modalPrice">₹0</div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="modalAddToCart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="modal-right">
+                    <div class="modal-info">
+                        <div>
+                            <h3><i class="fas fa-clock"></i> Cooking Time</h3>
+                            <p id="modalTime">30 minutes</p>
+                        </div>
+                        <div>
+                            <h3><i class="fas fa-fire"></i> Difficulty</h3>
+                            <p id="modalDifficulty">Medium</p>
+                        </div>
+                        <div>
+                            <h3><i class="fas fa-utensils"></i> Servings</h3>
+                            <p id="modalServings">4 people</p>
+                        </div>
+                    </div>
+
+                    <h3>Ingredients</h3>
+                    <div class="modal-ingredients" id="modalIngredients"></div>
+
+                    <h3>Instructions</h3>
+                    <div id="modalInstructions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-modal" id="closeCheckoutModal">&times;</button>
+            </div>
+            <div class="modal-content" style="display: block;">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="userName">Full Name</label>
+                        <input type="text" id="userName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userAddress">Delivery Address</label>
+                        <textarea id="userAddress" required placeholder="Enter your complete address"
+                            rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <div class="payment-options">
+                            <label class="radio-label">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <span><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="payment" value="upi">
+                                <span><i class="fas fa-mobile-alt"></i> UPI Payment</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="checkout-summary">
+                        <h3>Total Amount: <span id="checkoutTotal">₹0</span></h3>
+                    </div>
+
+                    <div class="modal-form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelCheckout">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Spice Haven</h4>
+                    <p>Bringing authentic Indian flavors to your kitchen with easy-to-follow recipes and ingredient
+                        kits.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-section="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-section="recipes">Recipes</a></li>
+                        <li><a href="#" class="nav-link" data-section="categories">Categories</a></li>
+                        <li><a href="#" class="nav-link" data-section="about">About</a></li>
+                        <li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get weekly recipe updates</p>
+                    <form id="newsletterForm">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit" class="btn btn-secondary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Spice Haven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="recipes.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
